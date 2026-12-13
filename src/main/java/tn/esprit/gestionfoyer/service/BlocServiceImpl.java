@@ -3,6 +3,7 @@ package tn.esprit.gestionfoyer.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.gestionfoyer.entity.Bloc;
+import tn.esprit.gestionfoyer.entity.Chambre;
 import tn.esprit.gestionfoyer.entity.Foyer;
 import tn.esprit.gestionfoyer.repository.BlocRepository;
 import tn.esprit.gestionfoyer.repository.ChambreRepository;
@@ -16,6 +17,7 @@ public class BlocServiceImpl implements IBlocService{
 
     FoyerRepository foyerRepository;
     BlocRepository blocRepository;
+    ChambreRepository chambreRepository;
 
     @Override
     public List<Bloc> retrieveAllBlocs() {
@@ -48,5 +50,14 @@ public class BlocServiceImpl implements IBlocService{
         Foyer foyer = foyerRepository.findById(foyerId).get();
         bloc.setFoyer(foyer);
         return blocRepository.save(bloc);
+    }
+
+    @Override
+    public void affecterChambreABloc(Long blocId) {
+        Bloc bloc = blocRepository.findById(blocId).get();
+        List<Chambre> chambresNonAffectees = chambreRepository.findByBlocIsNull();
+
+        chambresNonAffectees.forEach(chambre -> chambre.setBloc(bloc));
+        chambreRepository.saveAll(chambresNonAffectees);
     }
 }

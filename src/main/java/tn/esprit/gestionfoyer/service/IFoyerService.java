@@ -14,4 +14,6 @@ public interface IFoyerService {
 
     public Foyer assignFoyerToUniversite(Long FoyerId, Long universiteId);
 
+    public Foyer ajouterFoyerEtAffecterAUniversite(Foyer foyer, Long idUniversite);
+
 }

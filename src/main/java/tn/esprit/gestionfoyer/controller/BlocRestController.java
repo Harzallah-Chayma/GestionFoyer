@@ -49,4 +49,9 @@ public class BlocRestController {
             @PathVariable("foyer-id") Long foyerId) {
         return blocService.assignBlocToFoyer(blocId, foyerId);
     }
+
+    @PutMapping("/affecter-chambre-a-bloc/{blocId}")
+    public void affecterChambreABloc(@PathVariable("blocId") Long blocId) {
+        blocService.affecterChambreABloc(blocId);
+    }
 }

@@ -14,4 +14,6 @@ public interface IBlocService {
 
     public Bloc assignBlocToFoyer(Long blocId, Long foyerId);
 
+    public void affecterChambreABloc(Long blocId);
+
 }
